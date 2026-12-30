@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusOps AI — Enterprise Physical AI Operations Hub</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Enterprise Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="2" y="2" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.95"/>
+            <rect x="16" y="2" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.45"/>
+            <rect x="2" y="16" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.45"/>
+            <rect x="16" y="16" width="10" height="10" rx="2.5" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">NexusOps AI</div>
+          <div class="brand-sub">Enterprise Physical AI &amp; Digital Twin Operations</div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="site-pill" id="activeSitePill">
+          <span class="dot dot-live"></span>
+          <span id="activeSiteText">Initializing Facility…</span>
+        </div>
+        <div class="engine-pill" id="engineStatusPill">
+          <span class="dot dot-good" id="engineDot"></span>
+          <span id="engineStatusText">Checking Engine…</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="mode-switch" role="group" aria-label="Viewer chrome mode">
+          <button class="mode-btn active" id="btnCustomerMode" title="White-labeled Customer Mode (hides developer panels)">
+            Customer View
+          </button>
+          <button class="mode-btn" id="btnEngineerMode" title="Engineer Mode (reveals full inspector & timeline panels)">
+            Engineer View
+          </button>
+        </div>
+
+        <button class="btn btn-primary" id="btnStartTour" title="Launch interactive 5-step Stakeholder Demo Tour">
+          Guided Tour
+        </button>
+
+        <button class="btn btn-secondary" id="btnExportReport" title="Download Executive Markdown Report">
+          Export Report
+        </button>
+
+        <button class="btn btn-ghost" id="btnArchModal" title="Enterprise Architecture & Stakeholder Brief">
+          Architecture
+        </button>
+
+        <button class="btn btn-icon" id="btnThemeToggle" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+          ◐
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Enterprise Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="section-heading">Enterprise Operations</div>
+          <div class="usecase-list" id="usecaseList">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-heading">Upload Customer Recording (.rrd)</div>
+          <label class="upload-dropzone" id="uploadDropzone">
+            <input type="file" id="rrdFileInput" accept=".rrd" hidden />
+            <div class="upload-icon">⬆</div>
+            <div class="upload-title">Drop <code>.rrd</code> file or click</div>
+            <div class="upload-hint">Loads directly into white-labeled viewer</div>
+          </label>
+          <div class="upload-list" id="uploadList"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="footer-badge">Zero-Docker · On-Prem Ready</div>
+          <div class="footer-meta">Powered by Apache Arrow + WebGPU Engine</div>
+        </div>
+      </aside>
+
+      <!-- Main Operations Canvas -->
+      <main class="main-panel">
+        <!-- Guided Stakeholder Presenter Banner (Hidden until Tour started) -->
+        <section class="tour-banner hidden" id="tourBanner">
+          <div class="tour-top">
+            <div class="tour-title-group">
+              <span class="tour-step-badge" id="tourStepBadge">Step 1 / 5</span>
+              <strong id="tourScenarioTitle">Smart Warehouse &amp; AMR Fleet</strong>
+            </div>
+            <div class="tour-nav">
+              <button class="btn btn-secondary" id="btnTourPrev">← Prev</button>
+              <button class="btn btn-primary" id="btnTourNext">Next →</button>
+              <button class="btn btn-ghost" id="btnTourExit">Exit Tour</button>
+            </div>
+          </div>
+          <div class="tour-grid">
+            <div class="tour-card">
+              <div class="tour-card-label">What to Highlight on Screen</div>
+              <div class="tour-card-text" id="tourVisualCue"></div>
+            </div>
+            <div class="tour-card">
+              <div class="tour-card-label">Customer / Executive Impact</div>
+              <div class="tour-card-text" id="tourBizImpact"></div>
+            </div>
+            <div class="tour-card">
+              <div class="tour-card-label">Technical Differentiator</div>
+              <div class="tour-card-text" id="tourTechDiff"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Executive KPI Command Strip -->
+        <section class="kpi-strip" id="kpiStrip">
+          <!-- Populated by app.js -->
+        </section>
+
+        <!-- Scenario Parameter & Viewport Toolbar -->
+        <section class="control-bar">
+          <div class="control-left">
+            <span class="uc-badge" id="ucCodeBadge">UC-01</span>
+            <div>
+              <h1 class="uc-title" id="ucTitle">Loading Scenario…</h1>
+              <div class="uc-subtitle" id="ucSubtitle"></div>
+            </div>
+          </div>
+
+          <div class="control-right">
+            <div class="preset-group" role="group" aria-label="Scenario presets">
+              <button class="preset-btn" data-preset="normal" title="Healthy baseline operations">Normal</button>
+              <button class="preset-btn active" data-preset="anomaly" title="Realistic operational anomaly & triage">Anomaly</button>
+              <button class="preset-btn" data-preset="stress" title="Extended peak load stress test">Stress</button>
+            </div>
+
+            <div class="param-control">
+              <label for="stepsSlider" class="param-label">
+                <span id="stepsLabel">Simulation Steps</span>:
+                <strong id="stepsValue">140</strong>
+              </label>
+              <input type="range" id="stepsSlider" min="60" max="200" value="140" />
+            </div>
+
+            <button class="btn btn-primary" id="btnRunScenario">
+              Regenerate Live
+            </button>
+            <button class="btn btn-secondary" id="btnReloadViewer" title="Reload embedded visualization">
+              Reload
+            </button>
+            <button class="btn btn-secondary" id="btnFullscreen" title="Toggle Fullscreen Visualization">
+              Fullscreen
+            </button>
+          </div>
+        </section>
+
+        <!-- White-Labeled Embedded Visualization Stage -->
+        <section class="viewer-stage" id="viewerStage">
+          <div class="viewer-overlay" id="viewerOverlay">
+            <div class="spinner"></div>
+            <div class="overlay-text" id="overlayText">Generating multimodal digital twin…</div>
+          </div>
+          <iframe
+            id="rerunFrame"
+            class="viewer-iframe"
+            title="Enterprise Multimodal Operations Viewport"
+            allow="fullscreen"
+          ></iframe>
+          <div class="viewer-statusbar">
+            <span id="recordingMeta">Recording: —</span>
+            <span class="statusbar-tip">Tip: Drag to orbit 3D · Scroll to zoom · Space to play/pause</span>
+          </div>
+        </section>
+
+        <!-- Bottom Enterprise Triage, ROI & Technical Integration Panel -->
+        <section class="bottom-panel">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="alerts">
+              Incident &amp; Alert Triage <span class="tab-count" id="alertCountBadge">0</span>
+            </button>
+            <button class="tab-btn" data-tab="roi">
+              Business Impact &amp; ROI Simulator
+            </button>
+            <button class="tab-btn" data-tab="tech">
+              Technical Integration &amp; SDK
+            </button>
+            <button class="tab-btn" data-tab="brief">
+              Executive Brief
+            </button>
+          </div>
+
+          <div class="tab-content active" id="tab-alerts">
+            <table class="alert-table">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Alert ID</th>
+                  <th>Time / Frame</th>
+                  <th>Asset</th>
+                  <th>Operational Finding &amp; Action</th>
+                  <th>Status / Work Order</th>
+                </tr>
+              </thead>
+              <tbody id="alertTableBody">
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tab-content" id="tab-roi">
+            <div class="roi-layout">
+              <div class="roi-controls">
+                <div class="roi-slider-row">
+                  <label for="roiUnitsSlider">
+                    Enterprise Rollout Scale (<span id="roiUnitLabel">Sites</span>):
+                    <strong id="roiUnitsValue">5</strong>
+                  </label>
+                  <input type="range" id="roiUnitsSlider" min="1" max="50" value="5" />
+                </div>
+                <div class="roi-metrics">
+                  <div class="roi-stat">
+                    <div class="roi-stat-label">Est. Annual Savings</div>
+                    <div class="roi-stat-val tone-good" id="roiAnnualSavings">$925,000</div>
+                  </div>
+                  <div class="roi-stat">
+                    <div class="roi-stat-label">MTTR Improvement</div>
+                    <div class="roi-stat-val tone-info" id="roiMttr">3.8 hrs → 2.5 min</div>
+                  </div>
+                  <div class="roi-stat">
+                    <div class="roi-stat-label">Downtime Avoided</div>
+                    <div class="roi-stat-val tone-good" id="roiDowntime">42%</div>
+                  </div>
+                  <div class="roi-stat">
+                    <div class="roi-stat-label">Est. Payback</div>
+                    <div class="roi-stat-val tone-warn" id="roiPayback">4.5 mo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="roi-table-wrap">
+                <table class="alert-table">
+                  <thead>
+                    <tr>
+                      <th>Operational Dimension</th>
+                      <th>Traditional Siloed Tools</th>
+                      <th>NexusOps Physical AI Hub</th>
+                    </tr>
+                  </thead>
+                  <tbody id="beforeAfterBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-tech">
+            <div class="tech-layout">
+              <div class="tech-meta">
+                <div class="brief-heading">Supported Enterprise Protocols</div>
+                <div class="cap-chips" id="techProtocols"></div>
+                <div class="brief-heading" style="margin-top:8px;">Active Entity Hierarchy (Apache Arrow)</div>
+                <div class="entity-list" id="techEntities"></div>
+              </div>
+              <div class="tech-code-wrap">
+                <div class="tech-code-head">
+                  <span>Python / Edge SDK Ingestion Snippet</span>
+                  <button class="btn btn-secondary" id="btnCopySnippet">Copy Snippet</button>
+                </div>
+                <pre class="code-block" id="techSnippet"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-brief">
+            <div class="brief-grid">
+              <div>
+                <h3 class="brief-heading">Stakeholder Value Summary</h3>
+                <p class="brief-text" id="executivePitchText"></p>
+              </div>
+              <div>
+                <h3 class="brief-heading">Multimodal Capabilities Active</h3>
+                <div class="cap-chips" id="capabilityChips"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Enterprise Architecture Modal -->
+  <div class="modal-backdrop hidden" id="archModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Enterprise Deployment Architecture</h2>
+        <button class="btn btn-icon" id="btnCloseModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>NexusOps AI</strong> wraps Rerun's high-performance Rust/WebAssembly rendering engine inside a
+          white-labeled Enterprise web portal. Customers interact with familiar KPIs, incident triage, and scenario
+          controls — while Rerun's developer UI chrome is completely hidden in <em>Customer View</em>.
+        </p>
+        <div class="arch-diagram">
+          <div class="arch-box">
+            <div class="arch-title">1. Edge / Robotics SDK</div>
+            <div class="arch-desc">Python / Rust / C++ / ROS2 sensors emit Apache Arrow chunks (.rrd or gRPC)</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box">
+            <div class="arch-title">2. Enterprise Portal API (:8080)</div>
+            <div class="arch-desc">Auth/RBAC, KPI aggregation, scenario engine, alert work orders, CORS RRD delivery</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box">
+            <div class="arch-title">3. Embedded WebGPU Engine (:9090)</div>
+            <div class="arch-desc">Client-side 60 FPS 3D/2D/Map/Telemetry viewport with zero cloud GPU cost</div>
+          </div>
+        </div>
+        <ul class="arch-bullets">
+          <li><strong>Zero Docker Required:</strong> Runs natively on Windows/Linux VMs, Azure App Service, or on-prem edge gateways.</li>
+          <li><strong>Data Sovereignty:</strong> Recordings stay on-prem or inside customer VNet; no external cloud upload.</li>
+          <li><strong>Dual Persona UX:</strong> Executives get clean KPIs + triage; Field Engineers flip to <em>Engineer View</em> for full inspection.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

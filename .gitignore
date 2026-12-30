@@ -112,3 +112,6 @@ justfile
 
 # Local Git worktrees
 .worktrees/
+
+# Enterprise Portal runtime cache (.rrd recordings, uploads, work order ledger)
+enterprise_portal/cache/
